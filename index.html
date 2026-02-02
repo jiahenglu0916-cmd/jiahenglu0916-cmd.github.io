@@ -70,23 +70,29 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">
-            FR-MHE: Fast and Robust Moving Horizon Estimation for Quadrotors State Estimation under Disturbances
+          <h1 class="title is-2 publication-title">
+            FR-MHE: Fast and Robust Quadrotor State Estimation with Design, Analysis and Validation
           </h1>
 
           <div class="is-size-5 publication-authors">
             <span class="author-block">
-              This paper has been submitted to the 2026 IEEE International Conference on Robotics & Automation (ICRA)
+              Jiaheng Lu<sup>1</sup>, Jinya Su<sup>1</sup>, <i>Senior Member, IEEE</i>, Wen-Hua Chen<sup>2</sup>, <i>IEEE Fellow</i> and Shihua Li<sup>1</sup>, <i>IEEE Fellow</i>
             </span>
             <span class="eql-cntrb">
-              <small><br><sup>*</sup>All author information is removed due to review policy reasons</small>
+              <small><br> </small>
+            </span>
+            <span class="eql-cntrb">
+              <small><br>$^{1}$Jiaheng Lu, Jinya Su, and Shihua Li are with School of Automation, Key Laboratory of Measurement and Control of CSE, Ministry of Education, and Institute of Intelligent Unmanned Systems, Southeast University, Nanjing 210096, China.</small>
+            </span>
+            <span class="eql-cntrb">
+              <small><br>$^{2}$Wen-Hua Chen is with the Research Centre for Low Altitude Economy and the  Department of Aeronautical and Aviation Engineering, The Hong Kong Polytechnic University, Hong Kong, China.</small>
             </span>
           </div>
 
           <div class="publication-links">
             <!-- Video link -->
-            <span class="link-block">
-              <a href="static/videos/Web_Publishing.mp4" target="_blank"
+             <span class="link-block">
+              <a href="https://drive.google.com/file/d/1_9suj7gR1jZv4sZuIEu-ig_0UwoQMnt0/view?usp=drive_link" target="_blank"
                 class="external-link button is-normal is-rounded is-dark">
                 <span class="icon">
                   <i class="fas fa-video"></i>
@@ -94,6 +100,15 @@
                 <span>Video</span>
               </a>
             </span>
+            <!-- <span class="link-block">
+              <a href="static/videos/Web_Publishing.mp4" target="_blank"
+                class="external-link button is-normal is-rounded is-dark">
+                <span class="icon">
+                  <i class="fas fa-video"></i>
+                </span>
+                <span>Video</span>
+              </a>
+            </span> -->
 
             <!-- Code -->
             <span class="link-block">
@@ -125,13 +140,11 @@
   <div class="hero-body" style="padding-top: 1rem; padding-bottom: 1rem;">
     <div class="container has-text-centered">
       <div style="max-width: 78%; margin: 0 auto; text-align: left;">
-        <img src="static/images/Framework_FR-MHE_new.jpg" 
+        <img src="static/images/overall_framework.jpg" 
              alt="FR-MHE framework" 
              style="width: 100%; height: auto; display: block; margin: 0 auto;">
         <h2 class="subtitle" style="margin-top: 1rem; font-size: 16px; line-height: 1.5;">
-          The proposed FR-MHE framework. On the left side of the figure, the disturbance force and torque are augmented, which enhances the representation capability and robustness of the quadrotor dynamics model against lumped disturbances. 
-          On the right side of the figure, leveraging the disturbance-augmented model, a fast computation strategy based on 
-          single-iteration gradient descent with prior states is employed, significantly improving the state estimation efficiency of MHE.
+          Diagram of the proposed FR-MHE framework. The disturbance force $\boldsymbol{d}_f$ is explicitly augmented as states, enhancing the quadrotor dynamic model's ability and robustness in capturing both internal and external disturbances. Based on this augmented model and prior state $\boldsymbol{\bar{\xi}}_t$, FR-MHE adopts a fast single iteration gradient descent, which substantially accelerates MHE-based state estimation to meet the controller's high-frequency state feedback requirements. The estimated position and velocity are then transmitted to the cascaded PID controller of Crazyflie, while attitude and attitude rate are provided by the motion capture system and IMU, and the cascaded PID controller finally outputs the motor commands.
         </h2>
       </div>
     </div>
@@ -166,7 +179,7 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified" style="line-height: 1.7;">
           <p>
-            Accurate and low-latency state estimation is essential for robust quadrotor perception, directly influencing downstream planning and control modules. This paper proposes FR-MHE (Fast and Robust Moving Horizon Estimation), a real-time state estimation framework for quadrotors operating under complex real-world disturbances. We first extend the classical MHE formulation by augmenting the system dynamics with explicit disturbance states (leading to RMHE), modelling three-axis external forces and moments to enhance robustness against unmodeled dynamics and environmental perturbations. To address the high computation typically associated with MHE, particularly introduced by disturbance state augmentation, we then draw a lightweight optimization strategy based on single-iteration gradient descent. Extensive comparative evaluations in both Gazebo simulations and real-world Crazyflie experiments show that FR-MHE achieves a 50 X speed-up in  computational efficiency (reducing iteration time from 14.30 ms to 0.29 ms) over RMHE while preserving high estimation accuracy. While compared to the SOTA (Robust) Extended Kalman Filter, FR-MHE achieves superior robustness and precision, making it well-suited for agile, resource-constrained  aerial platforms. 
+            Accurate and high-rate state estimation is crucial for quadrotors due to its central role in both planning and control, which is challenging due to the presence of unknown disturbances. Disturbances include internal ones caused by model uncertainties such as mass or lift-coefficient mismatch, and external ones caused by unknown wind or striking forces. To address these challenges, we propose a disturbance-resilient and computationally efficient state estimation method, termed Fast and Robust Moving Horizon Estimation (FR-MHE), and validate it through onboard closed-loop experiments on Crazyflie quadrotor with its resource-constrained STM32F405 MCU. Disturbances are first augmented into the quadrotor dynamics to enhance generalization and robustness. We then design a lightweight computation framework via a single-iteration gradient descent to overcome the low computational efficiency of MHE, which otherwise cannot meet the controller's 100Hz state estimation demand. Extensive experiments across 10 scenarios, including hovering under internal disturbances, wind gusts, payload changes, and striking forces, and flying 4 typical trajectories under wind gusts, changed paddles, and damaged paddles, demonstrate that, while maintaining the estimation performance of Robust MHE (RMHE), FR-MHE improves computational efficiency by 55-126$\times$ and reaches sub-millisecond, achieving a runtime comparable to Robust Extended Kalman Filter but with superior state estimation capability. 
           </p>
         </div>
       </div>
@@ -191,13 +204,13 @@
             To summarize, despite the widespread use of EKF and MHE for quadrotor state estimation, two key research gaps remain: (1) Lack of Disturbance Awareness: classical EKF and MHE are generally designed without active consideration of lumped disturbances and  their performance deteriorates significantly under real-world disturbances and uncertainties. (2) MHE Computation Burden: although MHE outperforms EKF in accuracy, its computational efficiency is significantly constrained by its complex iterative optimization. To fill these gaps, we propose a Fast and Robust MHE (FR-MHE) framework, to meet low-latency state estimation requirements while maintaining accuracy under complex disturbances. The main contributions are summarized. 
           </p> -->
           <p>
-            (1) <strong>Disturbance Resilience</strong>: we introduce explicit disturbance augmentation in system model, enabling FR-MHE to effectively handle unknown disturbances forces and moments that affect both translational and rotational dynamics of the quadrotor. 
+            (1) <strong>Disturbance Resilience</strong>: We introduce an explicit disturbance augmentation meachanism, enabling the proposed FR-MHE framework to more effectively capture various disturbances and maintain accurate state estimates under real-world uncertainties.
           </p>
           <p>
-            (2) <strong>Computation Efficiency</strong>: we adopt a single-iteration gradient descent in FR-MHE to reduce the computation burden of traditional MHE, especially under increased state dimensions due to disturbance state augmentation. The computational time complexity is only $\mathcal{O}(N \cdot n^3)$.
+            (2) <strong>Computation Efficiency</strong>: We adopt a single-iteration gradient descent in FR-MHE to reduce computation burden of MHE. The computational time complexity is only $\mathcal{O}(N \cdot n^3)$, and improves computation efficiency  by 55-126x (i.e., to sub-millisecond).
           </p>
           <p>
-            (3) <strong>Experimental validation</strong>: we conduct comprehensive evaluations of FR-MHE against SOTA (R)MHE and (R)EKF methods using real-world Crazyflie 2.1 platform and Gazebo simulations, covering various levels of measurement noise and disturbances.
+            (3) <strong>Experimental validation</strong>: We conduct comprehensive closed-loop evaluations of FR-MHE against SOTA (R)MHE and (R)EKF on Crazyflie 2.1 platform under 10 representative scenarios. The experimental results demonstrate that FR-MHE offers clear advantages in both estimation efficiency and robustness.
           </p>
         </div>
       </div>
@@ -205,9 +218,9 @@
       <!-- Right: image + caption -->
       <div class="column is-6">
         <figure class="image" style="max-width: 100%; margin-left: auto;">
-          <img src="static/images/principle.png" alt="FR-MHE framework" style="width:100%; height:auto;">
+          <img src="static/images/principle.jpg" alt="FR-MHE framework" style="width:100%; height:auto;">
           <figcaption class="is-size-6" style="margin-top: .75rem; line-height: 1.6; text-align: left;">
-            Digram illustration of the proposed FR-MHE, which obtains state estimation by completing a single iterative gradient descent integrating prior and measurements estimation in a receding horizon manner.
+            Diagram of the proposed FR-MHE along with experimental validation. FR-MHE performs a single iterative gradient descent update based on disturbance-augmented model in a moving horizon manner, combining measurements and prior estimates for online state estimates.
           </figcaption>
         </figure>
       </div>
@@ -219,194 +232,87 @@
 
 
 
-<!-- Local videos -->
+
+
+<!-- 1 -->
+
 <section class="hero is-small is-light">
   <div class="hero-body">
     <div class="container">
-      <!-- Section title -->
-      <h2 class="title is-3" style="margin-left: 0rem;">Gazebo Simulations</h2>
-
-      <!-- Two videos side by side -->
-      <div class="columns is-centered">
-        
-        <!-- First video -->
-        <div class="column has-text-centered">
-          <video autoplay loop muted playsinline controls style="width:100%; max-width:640px; height:auto;">
-            <source src="static/videos/iris_simulation_1_5.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-          <p class="is-size-6" style="margin-top: 0.5rem;">
-            <strong>Moderate Case</strong>: Disturbance Force Duration: 5s ($\mu$=1N, $\sigma$=0.1N)
-          </p>
-        </div>
-
-        <!-- Second video -->
-        <div class="column has-text-centered">
-          <video autoplay loop muted playsinline controls style="width:100%; max-width:640px; height:auto;">
-            <source src="static/videos/iris_simulation_5_20.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-          <p class="is-size-6" style="margin-top: 0.5rem;">
-            <strong>Extreme Case</strong>: Disturbance Force Duration: 20s ($\mu$=5N, $\sigma$=0.2N)
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End local videos -->
-
-
-
-<!-- Motivation panels (two rows, each with 4 panels) -->
-<section class="section" style="padding-top: 1.5rem; background-color:#f5f5f5;">
-  <div class="container">
-
-    <div class="columns is-multiline is-vcentered">
-
-      <!-- (a) video -->
-      <div class="column is-3-desktop is-6-tablet">
-        <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
-          <video autoplay loop muted playsinline controls style="width:100%; height:250px;">
-            <source src="static/videos/trajectory_animation_10_0.5.mp4" type="video/mp4">
-          </video>
-        </figure>
-        <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
-          (a) <strong>Extreme Case & Noise Level $\mathrm{I}$</strong>
-        </div>
-      </div>
-
-      <!-- (b) video -->
-      <div class="column is-3-desktop is-6-tablet">
-        <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
-          <video autoplay loop muted playsinline controls style="width:100%; height:250px;">
-            <source src="static/videos/trajectory_animation_100_5.mp4" type="video/mp4">
-          </video>
-        </figure>
-        <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
-          (b) <strong>Extreme Case & Noise Level $\mathrm{III}$</strong>
-        </div>
-      </div>
-
-      <!-- (c) image -->
-      <div class="column is-3-desktop is-6-tablet">
-        <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
-          <img src="static/images/sim_noise1_agu.jpg" alt="Negative transfer between trees" style="width:100%; height:250px;">
-        </figure>
-        <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
-          (c) <strong>Extreme Case & Noise Level $\mathrm{I}$</strong>
-        </div>
-      </div>
-
-      
-
-      <!-- (d) image -->
-      <div class="column is-3-desktop is-6-tablet">
-        <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
-          <img src="static/images/sim_noise3_agu.png" alt="MoE vs. Shared predictor" style="width:100%; height:250px;">
-        </figure>
-        <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
-          (d) <strong>Extreme Case & Noise Level $\mathrm{III}$</strong>
-        </div>
-      </div>
-
-      <!-- 第二行 -->
-      <!-- (e) video -->
-      <div class="column is-3-desktop is-6-tablet">
-        <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
-          <video autoplay loop muted playsinline controls style="width:100%; height:250px;">
-            <source src="static/videos/trajectory_animation_1.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-        </figure>
-        <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
-          (e) <strong>Moderate Case & Noise Level $\mathrm{II}$</strong>
-        </div>
-      </div>
-
-      <!-- (f) video -->
-      <div class="column is-3-desktop is-6-tablet">
-        <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
-          <video autoplay loop muted playsinline controls style="width:100%; height:250px;">
-            <source src="static/videos/trajectory_animation_2.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-        </figure>
-        <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
-          (f) <strong>Moderate Case & Noise Level $\mathrm{II}$</strong>
-        </div>
-      </div>
-
-      <!-- (g) image -->
-      <div class="column is-3-desktop is-6-tablet">
-        <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
-          <img src="static/images/m_L_robustness_50_2.5_100.png" alt="Additional result image" style="width:100%; height:250px;">
-        </figure>
-        <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
-          (g) <strong>Moderate Case & Noise Level $\mathrm{II}$</strong>
-        </div>
-      </div>
-
-      <!-- (h) image -->
-      <div class="column is-3-desktop is-6-tablet">
-        <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
-          <img src="static/images/J_tau_robustness_50_2.5_100.png" alt="Additional result image" style="width:100%; height:250px;">
-        </figure>
-        <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
-          (h) <strong>Moderate Case & Noise Level $\mathrm{II}$</strong>
-        </div>
-      </div>
-
-          <!-- 解释文字 -->
-    <!-- 解释文字：与上面四图同宽 -->
-    <div class="column is-12">
-      <div class="content" style="margin-top:2rem; font-size:16px; line-height:1.6; text-align:justify;">
-        <p>
-          We conduct three experiments to demonstrate the advantages of FR-MHE for quadrotor state estimation in different environments. Fig. (a)–(d) present the results of FR-MHE and FMHE under the Extreme Case with severe disturbances. The results show that FR-MHE consistently exhibits superior generalization, compensates for both internal and external disturbances, and improves state estimation accuracy. Fig. (e) and (f) present the results under different flight trajectories. They demonstrate that although FR-MHE adopts a lightweight computational strategy, it does not sacrifice state estimation effectiveness, and its estimation performance surpasses that of REKF. Fig. (g) and (h) evaluate robustness, showing that FR-MHE maintains accurate position and attitude estimation in the presence of variations in inertial parameters and input uncertainties.        </p>
-      </div>
-    </div>
-
-
-    </div>
-
-  </div>
-</section>
-
-
-
-
-
-
-
-
-<!-- Local videos -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <!-- Section title -->
       <h2 class="title is-3" style="margin-left: 0rem;">Crazyflie Experiments</h2>
 
-      <!-- Two videos side by side -->
+      <h3 class="title is-4" style="margin-left: 0rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+        1. Calculation Time
+      </h3>
+
+      <div class="columns is-vcentered">
+        
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
+            <img src="static/images/time_use.jpg" alt="Flight results" style="width:100%; height:auto; object-fit: contain;">
+          </figure>
+          <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
+            <strong>Computation Time: </strong> comparison of computation time for 3 algorithms
+          </div>
+        </div>
+
+        <div class="column is-6-desktop is-12-tablet">
+          <div class="content" style="font-size:16px; line-height:1.6; text-align:justify;">
+            <p>
+              The results show that the computational efficiency of FR-MHE is comparable to that of REKF, which is consistent with our analysis in our paper. In contrast, because RMHE requires multiple iterations of a nonlinear optimization procedure, its computation time is 55-126$\times$ larger than that of FR-MHE. When the horizon length $N\geq6$, RMHE cannot satisfy the required 100 $Hz$ update rate of the state estimator, even when fully utilizing the computational resources of the PC. To improve efficiency, we neglect the process noise in RMHE ($N=8$), yielding a per estimation computation time of 5.21 $ms$. Finally, FR-MHE ($N=8$) and REKF are deployed on the Crazyflie for onboard computation, whereas RMHE ($N=8$) is executed on the PC and its estimates are transmitted to the Crazyflie.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- 2 -->
+
+
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <!-- <h2 class="title is-3" style="margin-left: 0rem;">Crazyflie Experiments</h2> -->
+
+      <h3 class="title is-4" style="margin-left: 0rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+        2. Hovering with Internal Disturbances
+      </h3>
+
       <div class="columns is-centered">
         
-        <!-- First video -->
         <div class="column has-text-centered">
-          <video autoplay loop muted playsinline style="width:100%; max-width:640px; height:auto;">
-            <source src="static/videos/crazyflie_demo_1.mp4" type="video/mp4">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3572_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
           </video>
           <p class="is-size-6" style="margin-top: 0.5rem;">
-            Wind disturbance experiment scene (1.5-4.6m/s)
+            <strong>FR-MHE</strong>
           </p>
         </div>
 
-        <!-- Second video -->
         <div class="column has-text-centered">
-          <video autoplay loop muted playsinline style="width:100%; max-width:640px; height:auto;">
-            <source src="static/videos/crazyflie_demo_2.mp4" type="video/mp4">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3580_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
           </video>
           <p class="is-size-6" style="margin-top: 0.5rem;">
-            Wind disturbance experiment scene (1.5-4.6m/s)
+            <strong>FR-MHE$^*$</strong>
+          </p>
+        </div>
+
+        <div class="column has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3579_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>FMHE</strong>
           </p>
         </div>
 
@@ -414,112 +320,596 @@
     </div>
   </div>
 </section>
-<!-- End local videos -->
 
 
 
-
-<!-- Motivation panels (two rows, each with 4 panels) -->
-<section class="section" style="padding-top: 1.5rem;">
+<section class="section" style="padding-top: 0.0rem; background-color:#f5f5f5;">
   <div class="container">
 
     <div class="columns is-multiline is-vcentered">
 
-      <!-- (a) image  -->
-      <div class="column is-6-desktop is-12-tablet">
+      <div class="column is-6-desktop is-6-tablet">
         <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
-          <img src="static/images/exp_noise1_agu.png" alt="Negative transfer between trees" style="width:100%; height:250px;">
+          <img src="static/images/FRMHE_FMHE_internal.jpg" alt="Experiment results a" style="width:100%; height:300px; object-fit: contain;">
         </figure>
         <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
-          (a) <strong>Model augmentation test under Noise Level $\mathrm{I}$</strong>
+          <strong>Internal: </strong>hovering height and disturbance forces estimation
         </div>
       </div>
 
-      <!-- (b) image -->
-      <div class="column is-6-desktop is-12-tablet">
+      <div class="column is-6-desktop is-6-tablet">
         <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
-          <img src="static/images/exp_noise2_agu.png" alt="Negative transfer between trees" style="width:100%; height:250px;">
+          <img src="static/images/FRMHE_FMHE_vel.jpg" alt="Experiment results b" style="width:100%; height:300px; object-fit: contain;">
         </figure>
         <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
-          (b) <strong>Model augmentation test under Noise Level $\mathrm{II}$</strong>
+          <strong>Internal: </strong>estimated velocities and groundtruth values
         </div>
       </div>
 
-      <!-- 第二行 -->
-      <!-- (c) image -->
-      <div class="column is-6-desktop is-12-tablet">
-        <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
-          <img src="static/images/ComputationComparison.png" alt="Negative transfer between trees" style="width:100%; height:250px;">
-        </figure>
-        <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
-          (c) <strong>Calculation time with window length N=3 (left) and N=4 (right)</strong>
-        </div>
-      </div>
-
-
-      <!-- (d) image -->
-      <div class="column is-6-desktop is-12-tablet">
-        <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
-          <img src="static/images/Tra_crazyflie_table.png" alt="Negative transfer between trees" style="width:100%; height:250px;">
-        </figure>
-        <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
-          (d) <strong>Comparison of algorithm state estimation results</strong>
-        </div>
-      </div>
-
-
-      <!-- 第三行 -->
-      <!-- (g) image -->
-      <div class="column is-4-desktop is-6-tablet">
-        <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
-          <img src="static/images/HeavyTail_all.png" alt="Additional result image" style="width:100%; height:370px;">
-        </figure>
-        <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
-          (e) <strong>Test results of FR-MHE under non-Gaussian noise</strong>
-        </div>
-      </div>
-
-      <div class="column is-4-desktop is-6-tablet">
-        <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
-          <video autoplay loop muted playsinline controls style="width:100%; height:370px;">
-            <source src="static/videos/angle_animation_1_final.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-        </figure>
-        <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
-          (f) <strong>Comparison of different algorithms on trajectory (a)</strong>
-        </div>
-      </div>
-
-      <!-- (f) video -->
-      <div class="column is-4-desktop is-6-tablet">
-        <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
-          <video autoplay loop muted playsinline controls style="width:100%; height:370px;">
-            <source src="static/videos/angle_animation_2_final.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-        </figure>
-        <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
-          (g) <strong>Comparison of different algorithms on trajectory (b)</strong>
-        </div>
-      </div>
-
-      
-
-      <!-- 解释文字 -->
       <div class="column is-12">
-        <div class="content" style="margin-top:2rem; font-size:16px; line-height:1.6; text-align:justify;">
+        <div class="content" style="margin-top:0.0rem; font-size:16px; line-height:1.6; text-align:justify;">
           <p>
-            In the real-world experiments, we introduce wind disturbances of 1.5–4.6 m/s and employ the CHINGMU motion capture system to obtain groundtruth pose data of the Crazyflie UAV. Fig. (a) and (b) demonstrate that the state augmentation scheme enables FR-MHE to maintain strong estimation performance across different noise levels.  Fig. (c) shows the computational efficiency of different algorithms. The average computation time for FR-MHE are 0.29 ms (N=3) and 0.36 ms (N=4), representing a 50–70 X speedup compared with RMHE. Fig. (d), (f), and (g) present multi-trajectory comparisons across different algorithms, while Fig. (e) shows the estimation performance under non-Gaussian (heavy-tailed) noise. It demonstrates that FR-MHE maintains an error profile that remains close to Gaussian, with only marginal degradation in accuracy. This highlights its strong robustness to outliers and heavy-tailed noise, achieving performance comparable to full RMHE.
+            Experimental results demonstrate that the proposed FR-MHE accurately estimates an internal disturbance of -0.16 $N$. During phases $S_1$ (take-off) and $S_2$ (hovering), the velocity estimates remain highly consistent with the groundtruth, and the quadrotor ultimately achieves stable hovering at the target altitude of 0.9 $m$. In contrast, FMHE, which lacks disturbance compensation, yields a spurious upward velocity estimate of 1.2 $m/s$ even though the actual velocity remains zero, so the vehicle fails to lift off.
           </p>
         </div>
       </div>
 
-      
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+<!-- 3 -->
+
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h3 class="title is-4" style="margin-left: 0rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+        3. Hovering with Internal and Wind Disturbances
+      </h3>
+
+      <div class="columns is-centered is-multiline">
+        
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3572_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>FR-MHE</strong> (without wind)
+          </p>
+        </div>
+
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3566_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>RMHE</strong> (without wind)
+          </p>
+        </div>
+
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3571_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>REKF</strong> (without wind)
+          </p>
+        </div>
+
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3616_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>FR-MHE</strong> (with wind)
+          </p>
+        </div>
+
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3640_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>RMHE</strong> (with wind)
+          </p>
+        </div>
+
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3636_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>REKF</strong> (with wind)
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="section" style="padding-top: 0.0rem; background-color:#f5f5f5;">
+  <div class="container">
+
+    <div class="columns is-multiline is-vcentered">
+
+      <div class="column is-6-desktop is-6-tablet">
+        <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
+          <img src="static/images/hover_without_wind.jpg" alt="Experiment results a" style="width:100%; height:280px; object-fit: contain;">
+        </figure>
+        <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
+          <strong>Wind: </strong> Crazyflie hovering without wind
+        </div>
+      </div>
+
+      <div class="column is-6-desktop is-6-tablet">
+        <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
+          <img src="static/images/hover_with_wind.jpg" alt="Experiment results b" style="width:100%; height:300px; object-fit: contain;">
+        </figure>
+        <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
+          <strong>Wind: </strong> Crazyflie hovering with wind
+        </div>
+      </div>
+
+      <div class="column is-12">
+        <div class="content" style="margin-top:0.0rem; font-size:16px; line-height:1.6; text-align:justify;">
+          <p>
+            The results show that REKF fails to accurately estimate the disturbance force along the Z-axis without wind, leading to a large overshoot during takeoff and a hovering envelope roughly twice that of FR-MHE and RMHE. When we add wind disturbances, RMHE achieves the best overall performance, with FR-MHE closely matching it, whereas REKF drops to the ground after about 23 $s$ and then pulls back up, resulting in unsatisfactory hovering performance.
+          </p>
+        </div>
+      </div>
 
     </div>
   </div>
 </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 4 -->
+
+
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h3 class="title is-4" style="margin-left: 0rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+        4. Hovering with Internal and Payload Disturbances
+      </h3>
+
+      <div class="columns is-centered">
+        
+        <div class="column has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3587_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>FR-MHE</strong>
+          </p>
+        </div>
+
+        <div class="column has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3590_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>RMHE</strong>
+          </p>
+        </div>
+
+        <div class="column has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3592_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>FMHE</strong>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="section" style="padding-top: 0.0rem; background-color:#f5f5f5;">
+  <div class="container">
+
+    <div class="columns is-multiline is-vcentered">
+
+      <div class="column is-6-desktop is-6-tablet">
+        <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
+          <img src="static/images/hover_mass.jpg" alt="Experiment results a" style="width:100%; height:300px; object-fit: contain;">
+        </figure>
+        <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
+          <strong>Payload: </strong> Z-axis position and estimated disturbance force
+        </div>
+      </div>
+
+      <div class="column is-6-desktop is-6-tablet">
+        <div class="content" style="font-size:16px; line-height:1.6; text-align:justify;">
+          <p>
+            FR-MHE and RMHE still exhibit strong estimation capability, enabling the Crazyflie to smoothly hover at 0.9 $m$ after takeoff. In contrast, REKF produces inaccurate estimates of disturbance force along the Z-axis in the presence of complex ground-effect phenomena and additional payload during takeoff, resulting in a pronounced overshoot in altitude. In this test, the disturbance force estimates of all three methods converge to -0.23 $N$, whereas under internal disturbances only, the estimates converge to -0.16 $N$, as shown in figure. At first glance, this appears inconsistent with the added payload of 4.5 $g$. The reason is that the identified thrust coefficient is not exact: when an additional payload is attached, extra lift must be generated, so the magnitude of the resulting disturbance force becomes larger than the added payload.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- 5 -->
+
+
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h3 class="title is-4" style="margin-left: 0rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+        5. Hovering with Internal and Striking Disturbances
+      </h3>
+
+      <div class="columns is-vcentered">
+        
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <figure class="image">
+            <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+              <source src="static/videos/DSC_3737_处理后.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </figure>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>FR-MHE</strong>
+          </p>
+        </div>
+
+        <div class="column is-6-desktop is-12-tablet has-text-centered">
+          <figure class="image">
+            <img src="static/images/vel_and_df_FRMHE.png" alt="Payload experiment results" style="width:90%; height:auto; object-fit: contain;">
+          </figure>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>Striking force: </strong> velocity and disturbance forces estimation
+          </p>
+        </div>
+
+      </div>
+
+      <div class="content" style="margin-top: 1rem; text-align: justify;">
+        <p>
+          After the Crazyflie completes the take-off phase and enters a 15 $s$ hover at an altitude of 0.9 $m$, we strike the vehicle with a stick from various directions. The results demonstrate that, despite the presence of significant disturbance forces (as indicated in figure, where the estimated disturbance force in the X-Y directions peaks at 0.15 $N$, approximately half of the gravitational force), the combination of the FR-MHE and a cascaded PID controller enables the Crazyflie to maintain a stable hover. 
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+<!-- 6 -->
+
+
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+
+      <h3 class="title is-4" style="margin-left: 0rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+        6. Flying with Internal and Wind Disturbances
+      </h3>
+<!-- circle -->
+      <div class="columns is-centered is-multiline">
+        
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3675_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>FR-MHE</strong> (circle)
+          </p>
+        </div>
+
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3677_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>RMHE</strong> (circle)
+          </p>
+        </div>
+
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3681_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>REKF</strong> (circle)
+          </p>
+        </div>
+<!-- square -->
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3669_处理后.mp4" type="video/mp4">
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>FR-MHE</strong> (square)
+          </p>
+        </div>
+
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3671_处理后.mp4" type="video/mp4">
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>RMHE</strong> (square)
+          </p>
+        </div>
+
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3673_处理后.mp4" type="video/mp4">
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>REKF</strong> (square)
+          </p>
+        </div>
+<!-- triangle -->
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3686_处理后.mp4" type="video/mp4">
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>FR-MHE</strong> (triangle)
+          </p>
+        </div>
+
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3692_处理后.mp4" type="video/mp4">
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>RMHE</strong> (triangle)
+          </p>
+        </div>
+
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3693_处理后.mp4" type="video/mp4">
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>REKF</strong> (triangle)
+          </p>
+        </div>
+<!-- 8 -->
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3652_处理后.mp4" type="video/mp4">
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>FR-MHE</strong> (figure-eight)
+          </p>
+        </div>
+
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3656_处理后.mp4" type="video/mp4">
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>RMHE</strong> (figure-eight)
+          </p>
+        </div>
+
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3666_处理后.mp4" type="video/mp4">
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>REKF</strong> (figure-eight)
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="section" style="padding-top: 0.0rem; background-color:#f5f5f5;">
+  <div class="container">
+
+    <div class="columns is-multiline is-vcentered">
+
+      <div class="column is-6-desktop is-6-tablet">
+        <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
+          <img src="static/images/traj_com_a.jpg" alt="Experiment results a" style="width:100%; height:300px; object-fit: contain;">
+        </figure>
+        <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
+          <strong>Fly/wind: </strong> tracking circle and square paths with 3 algorithms
+        </div>
+      </div>
+
+      <div class="column is-6-desktop is-6-tablet">
+        <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
+          <img src="static/images/traj_com_b.jpg" alt="Experiment results b" style="width:100%; height:300px; object-fit: contain;">
+        </figure>
+        <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
+          <strong>Fly/wind: </strong> tracking triangle and figure-eight paths with 3 algorithms
+        </div>
+      </div>
+
+      <div class="column is-12">
+        <div class="content" style="margin-top:0.0rem; font-size:16px; line-height:1.6; text-align:justify;">
+          <p>
+            In the path following tasks along these trajectories, the REKF exhibits pronounced performance degradation in complex scenarios due to the simplifications introduced by linearization, and its performance is inferior to that of FR-MHE and RMHE. Although FR-MHE adopts a lightweight computation strategy, it still maintains high estimation accuracy: for three out of the four trajectories, its position RMSE is lower than that of RMHE. This improvement is attributed to the fully onboard computation of FR-MHE, whereas RMHE requires additional data transmission, which introduces extra delay-related errors. 
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- 7 -->
+
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h3 class="title is-4" style="margin-left: 0rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+        7. Flying with Internal and Paddle Disturbances
+      </h3>
+
+      <div class="columns is-centered is-multiline">
+        
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3694_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>FR-MHE</strong> (change one paddle)
+          </p>
+        </div>
+
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3696_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>RMHE</strong> (change one paddle)
+          </p>
+        </div>
+
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3697_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>REKF</strong> (change one paddle)
+          </p>
+        </div>
+
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3771_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>FR-MHE</strong> (damage one paddle)
+          </p>
+        </div>
+
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3773_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>RMHE</strong> (damage one paddle)
+          </p>
+        </div>
+
+        <div class="column is-4-desktop is-6-tablet has-text-centered">
+          <video autoplay loop muted playsinline controls style="width:100%; height:auto;">
+            <source src="static/videos/DSC_3761_处理后.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="is-size-6" style="margin-top: 0.5rem;">
+            <strong>REKF</strong> (damage one paddle)
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="section" style="padding-top: 0.0rem; background-color:#f5f5f5;">
+  <div class="container">
+
+    <div class="columns is-multiline is-vcentered">
+
+      <div class="column is-6-desktop is-6-tablet">
+        <figure class="image" style="border: 1px solid #eee; border-radius: 8px; padding: 8.5px;">
+          <img src="static/images/square_paddle_change_damage.jpg" alt="Experiment results a" style="width:100%; height:300px; object-fit: contain;">
+        </figure>
+        <div class="is-size-6" style="margin-top: .5rem; text-align:center;">
+          <strong>Fly/Paddle: </strong> Path tracking with a paddle altered or trimmed
+        </div>
+      </div>
+
+      <div class="column is-6-desktop is-6-tablet">
+        <div class="content" style="font-size:16px; line-height:1.6; text-align:justify;">
+          <p>
+            We further modify the paddle of the Crazyflie used in the previous tests by either replacing or damaging it, as illustrated in figure. Specifically, one propeller is either replaced with a different model or trimmed by approximately 1/4 of its original length. This modification introduces additional disturbance forces in the X-Y plane during flight due to the induced thrust asymmetry. Figure (a) shows that all three algorithms perform well under the paddle replacement scenario, highlighting the advantage of disturbance state augmentation. In contrast, when one propeller is trimmed by one quarter, figure (b) clearly shows that the Crazyflie becomes unstable and crashes under the REKF, whereas FR-MHE and RMHE complete the task successfully with comparable performance.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
 
 
 
